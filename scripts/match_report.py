@@ -14,11 +14,18 @@ from boilercrib_scraper.matching import Matcher
 
 INDENT = " " * 4
 
+
 def main() -> None:
     matcher = Matcher()
     if len(argv) == 1:
         # Fetch online instead?
-        csv_path = Path(__file__).parent.parent / "tests" / "fixtures" / "housing_rates" / "room-rates2728.csv"
+        csv_path = (
+            Path(__file__).parent.parent
+            / "tests"
+            / "fixtures"
+            / "housing_rates"
+            / "room-rates2728.csv"
+        )
     elif len(argv) == 2:
         csv_path = Path(argv[1])
     else:
@@ -41,7 +48,10 @@ def main() -> None:
         print(INDENT, end="")
         print(suggestion)
 
-def get_building_names_from_csv(csvfile: list[str], location: str = "West Lafayette") -> list[str]:
+
+def get_building_names_from_csv(
+    csvfile: list[str], location: str = "West Lafayette"
+) -> list[str]:
     res = []
     reader = DictReader(csvfile)
     for row_dict in reader:
@@ -49,6 +59,7 @@ def get_building_names_from_csv(csvfile: list[str], location: str = "West Lafaye
             res.append(row_dict[Fieldnames.BUILDING])
 
     return res
+
 
 if __name__ == "__main__":
     main()
