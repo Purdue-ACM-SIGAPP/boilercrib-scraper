@@ -41,11 +41,12 @@ def main() -> None:
         print(INDENT, end="")
         print(suggestion)
 
-def get_building_names_from_csv(csvfile: list[str]) -> list[str]:
+def get_building_names_from_csv(csvfile: list[str], location: str = "West Lafayette") -> list[str]:
     res = []
     reader = DictReader(csvfile)
     for row_dict in reader:
-        res.append(row_dict[Fieldnames.BUILDING])
+        if row_dict[Fieldnames.LOCATION] == location:
+            res.append(row_dict[Fieldnames.BUILDING])
 
     return res
 
