@@ -124,5 +124,11 @@
     "name": "McCutcheon Hall",
     "acronym": "MCUT",
     "buildingType": "Housing"
+  },
+  {
+    "id": "b3bfe5042cdbd04fbd025b0f",
+    "name": "South Hall",
+    "acronym": "SH",
+    "buildingType": "Housing"
   }
 ]
