@@ -71,7 +71,7 @@ def test_normalize(raw: str, expected: str) -> None:
 def test_seed_file_loads_all_buildings() -> None:
     seed = load_seed()
 
-    assert len(seed) == 21
+    assert len(seed) == 22
     assert all(b.id for b in seed)
 
 
@@ -143,7 +143,7 @@ def test_bad_alias_is_rejected() -> None:
 def test_csv_buildings_report(matcher: Matcher) -> None:
     report = matcher.report(CSV_BUILDINGS)
 
-    assert len(report.matched) == 17
+    assert len(report.matched) == 18
     assert sorted(report.unmatched) == sorted(
         [
             "3rd and West (UR Apts)",
@@ -155,7 +155,6 @@ def test_csv_buildings_report(matcher: Matcher) -> None:
             "Hilltop Apartments",
             "Provenance (UR Apts)",
             "Russell 414 (UR Apts)",
-            "South Hall",
             "Steely 410 (UR Apts)",
             "Waldron 125 (UR Apts)",
             "Waldron 19 (UR Apts)",
